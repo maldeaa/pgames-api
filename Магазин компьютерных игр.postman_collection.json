@@ -1,0 +1,6146 @@
+{
+	"info": {
+		"_postman_id": "ae9f90da-c596-41fb-ab10-95c0f4f76023",
+		"name": "Магазин компьютерных игр - улучшенная",
+		"description": "Улучшенная коллекция Postman для API магазина компьютерных игр с исправлениями, тестами и автоматизацией",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39118010"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Регистрация",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {",
+									"    pm.response.to.have.status(204);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"first_name\": \"Иван\",\n    \"last_name\": \"Иванов\",\n    \"email\": \"test@test.com\",\n    \"phone\": \"+79991234567\",\n    \"password\": \"Test123!@\",\n    \"region\": \"RU\",\n    \"agree_terms\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/auth/register",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Регистрация нового пользователя. Возвращает 204 при успехе, 422 при ошибках валидации, 409 если email/телефон уже заняты."
+					},
+					"response": [
+						{
+							"name": "Успешная регистрация",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"first_name\": \"Иван\",\n    \"last_name\": \"Иванов\",\n    \"email\": \"test@test.com\",\n    \"phone\": \"+79991234567\",\n    \"password\": \"Test123!@\",\n    \"region\": \"RU\",\n    \"agree_terms\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/register",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"status": "No Content",
+							"code": 204,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"first_name\": \"И\",\n    \"email\": \"invalid-email\",\n    \"password\": \"weak\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/register",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"first_name\": [\"Имя должно содержать только буквы, пробелы и дефисы, 2-50 символов\"],\n            \"last_name\": [\"Фамилия должна содержать только буквы, пробелы и дефисы, 2-50 символов\"],\n            \"email\": [\"Некорректный email\"],\n            \"phone\": [\"Телефон должен быть в формате +7XXXXXXXXXX или 8XXXXXXXXXX\"],\n            \"password\": [\"Пароль должен содержать минимум 8 символов, 1 заглавную букву, 1 цифру и 1 спецсимвол\"],\n            \"region\": [\"Регион должен быть ISO-кодом страны (2 символа)\"],\n            \"agree_terms\": [\"Необходимо согласие с условиями\"]\n        }\n    }\n}"
+						},
+						{
+							"name": "Email уже занят (409)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"first_name\": \"Иван\",\n    \"last_name\": \"Иванов\",\n    \"email\": \"existing@test.com\",\n    \"phone\": \"+79991234567\",\n    \"password\": \"Test123!@\",\n    \"region\": \"RU\",\n    \"agree_terms\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/register",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 409,\n        \"message\": \"Email уже зарегистрирован\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Логин",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has access_token and refresh_token\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.have.property('access_token');",
+									"    pm.expect(jsonData.data).to.have.property('refresh_token');",
+									"    ",
+									"    // Сохраняем токены в переменные коллекции",
+									"    pm.collectionVariables.set('access_token', jsonData.data.access_token);",
+									"    pm.collectionVariables.set('refresh_token', jsonData.data.refresh_token);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test@test.com\",\n    \"password\": \"Test123!@\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/auth/login",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Авторизация пользователя. Возвращает access_token и refresh_token. Токены автоматически сохраняются в переменные коллекции."
+					},
+					"response": [
+						{
+							"name": "Успешная авторизация",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"test@test.com\",\n    \"password\": \"Test123!@\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/login",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n        \"refresh_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n        \"token_type\": \"Bearer\",\n        \"expires_in\": 3600\n    }\n}"
+						},
+						{
+							"name": "Неверные учётные данные (401)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"wrong@test.com\",\n    \"password\": \"WrongPass123!@\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/login",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 401,\n        \"message\": \"Неверные учётные данные\"\n    }\n}"
+						},
+						{
+							"name": "Учётная запись заблокирована (423)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"blocked@test.com\",\n    \"password\": \"Test123!@\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/login",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "Locked",
+							"code": 423,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 423,\n        \"message\": \"Учётная запись заблокирована\"\n    }\n}"
+						},
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"invalid-email\",\n    \"password\": \"short\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/login",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"email\": [\"Некорректный email\"],\n            \"password\": [\"Пароль должен содержать минимум 8 символов\"]\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Обновление токена",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('access_token', jsonData.data.access_token);",
+									"    pm.collectionVariables.set('refresh_token', jsonData.data.refresh_token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"refresh_token\": \"{{refresh_token}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/auth/refresh",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"refresh"
+							]
+						},
+						"description": "Обновление access_token с помощью refresh_token. Новые токены автоматически сохраняются."
+					},
+					"response": [
+						{
+							"name": "Неверный refresh token (401)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"refresh_token\": \"invalid_token\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/refresh",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"refresh"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 401,\n        \"message\": \"Неверный refresh token\"\n    }\n}"
+						},
+						{
+							"name": "Refresh token обязателен (400)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/refresh",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"refresh"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 400,\n        \"message\": \"Refresh token обязателен\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Выход из аккаунта",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {",
+									"    pm.response.to.have.status(204);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/auth/logout",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						},
+						"description": "Выход из аккаунта. Отзывает текущий токен."
+					},
+					"response": [
+						{
+							"name": "Успешный выход (204)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/auth/logout",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"logout"
+									]
+								}
+							},
+							"status": "No Content",
+							"code": 204,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						}
+					]
+				},
+				{
+					"name": "Сброс пароля",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test@test.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/auth/password-reset",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"password-reset"
+							]
+						},
+						"description": "Запрос на сброс пароля. Отправляет токен сброса на email."
+					},
+					"response": [
+						{
+							"name": "Успешный запрос (200)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"test@test.com\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/password-reset",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"password-reset"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"message\": \"Инструкции по сбросу пароля отправлены на email\"\n    }\n}"
+						},
+						{
+							"name": "Email обязателен (400)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/password-reset",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"password-reset"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 400,\n        \"message\": \"Email обязателен\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Подтверждение сброса пароля",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"token\": \"uXE3LrGzHoDnabBEzJYye5Ca_rSbeX6E4O6HrU3h5BmwqXyUF9FXxCJ05acBpFcx\",\n    \"password\": \"Test123!@\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/auth/password-reset/confirm",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"password-reset",
+								"confirm"
+							]
+						},
+						"description": "Подтверждение сброса пароля с использованием токена из email."
+					},
+					"response": [
+						{
+							"name": "Неверный или истекший токен (401)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"token\": \"invalid_token\",\n    \"password\": \"NewPass123!@\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/password-reset/confirm",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"password-reset",
+										"confirm"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 401,\n        \"message\": \"Неверный или истекший токен\"\n    }\n}"
+						},
+						{
+							"name": "Ошибка валидации пароля (422)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"token\": \"valid_token\",\n    \"password\": \"weak\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/auth/password-reset/confirm",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"password-reset",
+										"confirm"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"password\": [\"Пароль должен содержать минимум 8 символов, 1 заглавную букву, 1 цифру и 1 спецсимвол\"]\n        }\n    }\n}"
+						}
+					]
+				}
+			],
+			"description": "Эндпоинты аутентификации и авторизации"
+		},
+		{
+			"name": "Games",
+			"item": [
+				{
+					"name": "Список игр",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has games and pagination\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.have.property('games');",
+									"    pm.expect(jsonData.data).to.have.property('pagination');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/games?platform=PC&genre=action&age_rating=18+&q=star&page=1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"games"
+							],
+							"query": [
+								{
+									"key": "platform",
+									"value": "PC",
+									"description": "Фильтр по платформе (PC, PS4, PS5, Xbox One, Xbox Series X/S, Nintendo Switch)"
+								},
+								{
+									"key": "genre",
+									"value": "action",
+									"description": "Фильтр по жанру (slug)"
+								},
+								{
+									"key": "age_rating",
+									"value": "18+",
+									"description": "Фильтр по возрастному рейтингу (0+, 6+, 12+, 16+, 18+)"
+								},
+								{
+									"key": "q",
+									"value": "star",
+									"description": "Поисковый запрос"
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Номер страницы"
+								}
+							]
+						},
+						"description": "Получение списка игр с фильтрацией. Все параметры опциональны."
+					},
+					"response": [
+						{
+							"name": "Недопустимая комбинация фильтров (400)",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/api/games",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 400,\n        \"message\": \"Недопустимая комбинация фильтров\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Просмотр конкретной игры",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has game data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.have.property('id');",
+									"    pm.expect(jsonData.data).to.have.property('title');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/games/3",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"games",
+								"3"
+							]
+						},
+						"description": "Получение детальной информации об игре по ID."
+					},
+					"response": [
+						{
+							"name": "Игра не найдена (404)",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/api/games/99999",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games",
+										"99999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						}
+					]
+				},
+				{
+					"name": "Добавление игры (admin)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Генерируем уникальный slug на основе timestamp",
+									"var timestamp = Date.now();",
+									"pm.variables.set('game_slug', 'star-rangers-' + timestamp);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('game_id', jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Star Rangers\",\n    \"slug\": \"{{game_slug}}\",\n    \"platforms\": [\"PC\", \"PS5\"],\n    \"price\": 3999,\n    \"release_date\": \"2025-08-01\",\n    \"age_rating\": \"18+\",\n    \"description\": \"Космическая приключенческая игра\",\n    \"genres\": [1, 3]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/games",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"games"
+							]
+						},
+						"description": "Создание новой игры. Требует права администратора. genres - массив ID жанров (минимум 1). price - целое число."
+					},
+					"response": [
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"AB\",\n    \"slug\": \"ab\",\n    \"platforms\": [],\n    \"price\": -100,\n    \"release_date\": \"invalid\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/games",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"title\": [\"Название должно быть 3-200 символов\"],\n            \"slug\": [\"Slug должен быть 3-100 символов, только латиница, цифры, дефис и подчёркивание\"],\n            \"platforms\": [\"Минимум одна платформа. Допустимые: PC, PS4, PS5, Xbox One, Xbox Series X/S, Nintendo Switch\"],\n            \"price\": [\"Цена должна быть 0-999999\"],\n            \"release_date\": [\"Дата должна быть в формате YYYY-MM-DD\"],\n            \"age_rating\": [\"Недопустимый возрастной рейтинг. Допустимые: 0+, 6+, 12+, 16+, 18+\"]\n        }\n    }\n}"
+						},
+						{
+							"name": "Требуется авторизация (403)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Test Game\",\n    \"slug\": \"test-game\",\n    \"platforms\": [\"PC\"],\n    \"price\": 1000,\n    \"release_date\": \"2025-12-01\",\n    \"age_rating\": \"18+\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/games",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Требуется авторизация\"\n}"
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer invalid_token"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Test Game\",\n    \"slug\": \"test-game\",\n    \"platforms\": [\"PC\"],\n    \"price\": 1000,\n    \"release_date\": \"2025-12-01\",\n    \"age_rating\": \"18+\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/games",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Доступ запрещён\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Обновление игры (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Star Rangers Updated",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "2999",
+									"type": "text"
+								},
+								{
+									"key": "cover",
+									"value": "",
+									"description": "Обложка игры (jpg, png, webp, макс 5 МБ)",
+									"type": "file"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/games/{{game_id}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"games",
+								"{{game_id}}"
+							]
+						},
+						"description": "Обновление игры. Поддерживает multipart/form-data для загрузки обложки."
+					},
+					"response": [
+						{
+							"name": "Игра не найдена (404)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Updated Title\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/games/99999",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games",
+										"99999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer invalid_token"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Updated Title\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/games/{{game_id}}",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games",
+										"{{game_id}}"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Доступ запрещён\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Удаление игры (admin)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204 or 409\", function () {",
+									"    pm.expect([204, 409]).to.include(pm.response.code);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/games/{{game_id}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"games",
+								"{{game_id}}"
+							]
+						},
+						"description": "Удаление игры. Возвращает 409 если есть активные заказы или предзаказы."
+					},
+					"response": [
+						{
+							"name": "Нельзя удалить игру (409)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/games/1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games",
+										"1"
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 409,\n        \"message\": \"Удаление невозможно: есть активные заказы или предзаказы\"\n    }\n}"
+						},
+						{
+							"name": "Игра не найдена (404)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/games/99999",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games",
+										"99999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						}
+					]
+				}
+			],
+			"description": "Управление играми (публичные и административные эндпоинты)"
+		},
+		{
+			"name": "Cart",
+			"item": [
+				{
+					"name": "Просмотр корзины",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.data.cart_id) {",
+									"        pm.collectionVariables.set('cart_id', jsonData.data.cart_id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/cart",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"cart"
+							]
+						},
+						"description": "Получение текущей корзины пользователя. Создается автоматически если не существует."
+					},
+					"response": [
+						{
+							"name": "Успешный ответ",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/cart",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"cart"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"id\": 1,\n        \"items\": [\n            {\n                \"id\": 1,\n                \"game_id\": 1,\n                \"game_title\": \"Cyber Quest\",\n                \"price\": 1999,\n                \"quantity\": 1\n            }\n        ],\n        \"total\": 1999\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Добавление игры в корзину",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('cart_id', jsonData.data.cart_id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"game_id\": 3,\n    \"quantity\": 2,\n    \"platform\": \"PC\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/cart/items",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"cart",
+								"items"
+							]
+						},
+						"description": "Добавление игры в корзину. platform - код платформы (PC, PS4, PS5, Xbox One, Xbox Series X/S, Nintendo Switch). quantity - от 1 до 10."
+					},
+					"response": [
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"game_id\": \"invalid\",\n    \"quantity\": 15,\n    \"platform\": \"INVALID\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/cart/items",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"cart",
+										"items"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"game_id\": [\"ID игры обязателен\"],\n            \"quantity\": [\"Количество должно быть 1-10\"],\n            \"platform\": [\"Недопустимая платформа. Допустимые: PC, PS4, PS5, Xbox One, Xbox Series X/S, Nintendo Switch\"]\n        }\n    }\n}"
+						},
+						{
+							"name": "Региональное ограничение (409)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"game_id\": 42,\n    \"quantity\": 1,\n    \"platform\": \"PC\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/cart/items",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"cart",
+										"items"
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 409,\n        \"message\": \"Игра недоступна в вашем регионе\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Удаление игры из корзины",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {",
+									"    pm.response.to.have.status(204);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/cart/items/2",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"cart",
+								"items",
+								"2"
+							]
+						},
+						"description": "Удаление позиции из корзины по ID позиции. Если quantity > 1, уменьшает на 1."
+					},
+					"response": [
+						{
+							"name": "Позиция не найдена (404)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/cart/items/99999",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"cart",
+										"items",
+										"99999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						}
+					]
+				}
+			],
+			"description": "Управление корзиной покупок"
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "Получение заказов пользователя",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/orders",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							]
+						},
+						"description": "Получение списка всех заказов текущего пользователя."
+					},
+					"response": [
+						{
+							"name": "Успешный ответ",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": [\n        {\n            \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n            \"status\": \"оплачен\",\n            \"amount\": 6599,\n            \"discount\": 1399,\n            \"created_at\": \"2025-01-15 14:22:10\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Незавершённые заказы (для администраторов)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.data && jsonData.data.length > 0 && jsonData.data[0].id) {",
+									"        pm.collectionVariables.set('order_id', jsonData.data[0].id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/orders/pending",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"pending"
+							]
+						},
+						"description": "Получение списка незавершённых заказов (оплаченных, но без выданных ключей). Доступно только администраторам."
+					},
+					"response": [
+						{
+							"name": "Успешный ответ",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders/pending",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"pending"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": [\n        {\n            \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n            \"user_id\": 1,\n            \"user_name\": \"Иван Иванов\",\n            \"user_email\": \"ivan@example.com\",\n            \"status\": \"оплачен\",\n            \"amount\": 6599,\n            \"discount\": 1399,\n            \"payment_method\": \"card\",\n            \"items\": [\n                {\n                    \"game_id\": 1,\n                    \"game_title\": \"Cyber Quest\",\n                    \"platform\": \"PC\",\n                    \"quantity\": 1,\n                    \"unit_price\": 7999\n                }\n            ],\n            \"created_at\": \"2025-01-15 14:22:10\",\n            \"paid_at\": \"2025-01-15 14:22:15\"\n        }\n    ]\n}"
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders/pending",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"pending"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 403,\n        \"message\": \"Доступ запрещён\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Детали заказа",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.data.id) {",
+									"        pm.collectionVariables.set('order_id', jsonData.data.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/orders/{{order_id}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"{{order_id}}"
+							]
+						},
+						"description": "Получение детальной информации о заказе по ID."
+					},
+					"response": [
+						{
+							"name": "Заказ не найден (404)",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders/00000000-0000-0000-0000-000000000000",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"00000000-0000-0000-0000-000000000000"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						}
+					]
+				},
+				{
+					"name": "Оформление заказа",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Генерируем UUID для Idempotency-Key",
+									"function generateUUID() {",
+									"    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {",
+									"        var r = Math.random() * 16 | 0;",
+									"        var v = c == 'x' ? r : (r & 0x3 | 0x8);",
+									"        return v.toString(16);",
+									"    });",
+									"}",
+									"pm.variables.set('idempotency_key', generateUUID());"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('order_id', jsonData.data.order_id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Idempotency-Key",
+								"value": "{{idempotency_key}}",
+								"description": "UUID для предотвращения дублирования заказов"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"cart_id\": \"{{cart_id}}\",\n    \"payment_method\": \"card\",\n    \"promo_code\": \"WINTER25\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/orders",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							]
+						},
+						"description": "Оформление заказа из корзины. Обязателен заголовок Idempotency-Key (UUID). payment_method: card, wallet, bank_transfer. promo_code опционален."
+					},
+					"response": [
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									},
+									{
+										"key": "Idempotency-Key",
+										"value": "{{idempotency_key}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"cart_id\": \"\",\n    \"payment_method\": \"invalid\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/orders",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"cart_id\": [\"ID корзины обязателен\"],\n            \"payment_method\": [\"Недопустимый способ оплаты. Допустимые: card, wallet, bank_transfer\"]\n        }\n    }\n}"
+						},
+						{
+							"name": "Пустая корзина (422)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									},
+									{
+										"key": "Idempotency-Key",
+										"value": "{{idempotency_key}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"cart_id\": \"empty-cart-id\",\n    \"payment_method\": \"card\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/orders",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"cart_id\": [\"Корзина пуста\"]\n        }\n    }\n}"
+						},
+						{
+							"name": "Оплата отклонена (402)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									},
+									{
+										"key": "Idempotency-Key",
+										"value": "{{idempotency_key}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"cart_id\": \"{{cart_id}}\",\n    \"payment_method\": \"card\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/orders",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders"
+									]
+								}
+							},
+							"status": "Payment Required",
+							"code": 402,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 402,\n        \"message\": \"Оплата отклонена\"\n    }\n}"
+						},
+						{
+							"name": "Ключи закончились (409)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									},
+									{
+										"key": "Idempotency-Key",
+										"value": "{{idempotency_key}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"cart_id\": \"{{cart_id}}\",\n    \"payment_method\": \"card\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/orders",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders"
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 409,\n        \"message\": \"Недостаточно ключей на складе\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Оплата заказа",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has order status paid\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data.status).to.eql('оплачен');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/orders/{{order_id}}/pay",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"{{order_id}}",
+								"pay"
+							]
+						},
+						"description": "Оплата заказа пользователем. Переводит статус заказа в 'оплачен' и устанавливает paid_at."
+					},
+					"response": [
+						{
+							"name": "Успешная оплата",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders/{{order_id}}/pay",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"{{order_id}}",
+										"pay"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"id\": \"{{order_id}}\",\n        \"status\": \"оплачен\",\n        \"amount\": 1999.00,\n        \"discount\": 0.00,\n        \"paid_at\": \"2025-01-15 14:30:00\",\n        \"updated_at\": \"2025-01-15 14:30:00\"\n    }\n}"
+						},
+						{
+							"name": "Заказ уже оплачен (409)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders/{{order_id}}/pay",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"{{order_id}}",
+										"pay"
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 409,\n        \"message\": \"Заказ уже оплачен\"\n    }\n}"
+						},
+						{
+							"name": "Заказ не найден (404)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders/00000000-0000-0000-0000-000000000000/pay",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"00000000-0000-0000-0000-000000000000",
+										"pay"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 404,\n        \"message\": \"Ресурс не найден\"\n    }\n}"
+						},
+						{
+							"name": "Нельзя оплатить доставленный заказ (400)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders/{{order_id}}/pay",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"{{order_id}}",
+										"pay"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 400,\n        \"message\": \"Нельзя оплатить уже доставленный заказ\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Доставка ключа заказа (для администратора)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has code\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.have.property('code');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/orders/{{order_id}}/deliver",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"{{order_id}}",
+								"deliver"
+							]
+						},
+						"description": "Выдача цифрового ключа для оплаченного заказа. Доступно только администраторам. После выдачи ключа статус заказа меняется на \"доставлен\". Возвращает 409 если ключ уже выдан."
+					},
+					"response": [
+						{
+							"name": "Ключ уже выдан (409)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders/{{order_id}}/deliver",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"{{order_id}}",
+										"deliver"
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 409,\n        \"message\": \"Ключ уже выдан\"\n    }\n}"
+						},
+						{
+							"name": "Заказ не найден (404)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders/00000000-0000-0000-0000-000000000000/deliver",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"00000000-0000-0000-0000-000000000000",
+										"deliver"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						},
+						{
+							"name": "Заказ не оплачен (400)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders/{{order_id}}/deliver",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"{{order_id}}",
+										"deliver"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 400,\n        \"message\": \"Заказ не оплачен\"\n    }\n}"
+						},
+						{
+							"name": "Игра еще не вышла (400)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders/{{order_id}}/deliver",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"{{order_id}}",
+										"deliver"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 400,\n        \"message\": \"Игра еще не вышла. Дата релиза: 2025-12-01\"\n    }\n}"
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/orders/{{order_id}}/deliver",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"{{order_id}}",
+										"deliver"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 403,\n        \"message\": \"Доступ запрещён\"\n    }\n}"
+						}
+					]
+				}
+			],
+			"description": "Управление заказами"
+		},
+		{
+			"name": "Reviews",
+			"item": [
+				{
+					"name": "Просмотр отзывов к игре",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/games/{{game_id}}/reviews",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"games",
+								"{{game_id}}",
+								"reviews"
+							]
+						},
+						"description": "Получение опубликованных отзывов к игре."
+					},
+					"response": [
+						{
+							"name": "Игра не найдена (404)",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/api/games/99999/reviews",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games",
+										"99999",
+										"reviews"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 404,\n        \"message\": \"Ресурс не найден\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Создание отзыва",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('review_id', jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"rating\": 9,\n    \"comment\": \"Прошел сюжет за 12 часов, оптимизация отличная.\",\n    \"hours_played\": 12,\n    \"platform\": \"PC\",\n    \"spoiler\": false,\n    \"tags\": [\"story\", \"coop\"]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/games/{{game_id}}/reviews",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"games",
+								"{{game_id}}",
+								"reviews"
+							]
+						},
+						"description": "Создание отзыва к игре. Требует покупки игры. rating: 1-10, comment: 20-2000 символов, hours_played: >= 0, platform: код платформы."
+					},
+					"response": [
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"rating\": 15,\n    \"comment\": \"short\",\n    \"hours_played\": -5,\n    \"platform\": \"INVALID\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/games/{{game_id}}/reviews",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games",
+										"{{game_id}}",
+										"reviews"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"rating\": [\"Рейтинг должен быть 1-10\"],\n            \"comment\": [\"Комментарий должен быть 20-2000 символов\"],\n            \"hours_played\": [\"Количество часов должно быть >= 0\"],\n            \"platform\": [\"Недопустимая платформа. Допустимые: PC, PS4, PS5, Xbox One, Xbox Series X/S, Nintendo Switch\"]\n        }\n    }\n}"
+						},
+						{
+							"name": "Повторный отзыв (409)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"rating\": 9,\n    \"comment\": \"Прошел сюжет за 12 часов, оптимизация отличная.\",\n    \"hours_played\": 12,\n    \"platform\": \"PC\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/games/{{game_id}}/reviews",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games",
+										"{{game_id}}",
+										"reviews"
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 409,\n        \"message\": \"Отзыв уже существует для данного пользователя и игры\"\n    }\n}"
+						},
+						{
+							"name": "Нет покупки (403)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"rating\": 9,\n    \"comment\": \"Прошел сюжет за 12 часов, оптимизация отличная.\",\n    \"hours_played\": 12,\n    \"platform\": \"PC\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/games/{{game_id}}/reviews",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"games",
+										"{{game_id}}",
+										"reviews"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 403,\n        \"message\": \"Доступ запрещён: игра не куплена\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Просмотр отзывов на модерацию (moderator & admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/reviews/pending",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"pending"
+							]
+						},
+						"description": "Получение списка отзывов, ожидающих модерации. Требует права модератора или администратора."
+					},
+					"response": [
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/reviews/pending",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"reviews",
+										"pending"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Доступ запрещён\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Модерация отзыва - публикация",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Review status is published\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data.status).to.equal('опубликован');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"action\": \"publish\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/reviews/{{review_id}}/moderate",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"{{review_id}}",
+								"moderate"
+							]
+						},
+						"description": "Публикация отзыва. action: 'publish' или 'reject'. При reject обязателен reason: spam, offensive, fake, other."
+					},
+					"response": [
+						{
+							"name": "Отзыв уже модерирован (409)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"action\": \"publish\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/reviews/{{review_id}}/moderate",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"reviews",
+										"{{review_id}}",
+										"moderate"
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 409,\n        \"message\": \"Отзыв уже модерирован\"\n    }\n}"
+						},
+						{
+							"name": "Отзыв не найден (404)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"action\": \"publish\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/reviews/99999/moderate",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"reviews",
+										"99999",
+										"moderate"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						}
+					]
+				},
+				{
+					"name": "Модерация отзыва - отклонение",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"action\": \"reject\",\n    \"reason\": \"spam\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/reviews/{{review_id}}/moderate",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"{{review_id}}",
+								"moderate"
+							]
+						},
+						"description": "Отклонение отзыва. reason обязателен: spam, offensive, fake, other."
+					},
+					"response": [
+						{
+							"name": "Уже модерирован (409)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"action\": \"publish\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/reviews/{{review_id}}/moderate",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"reviews",
+										"{{review_id}}",
+										"moderate"
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 409,\n        \"message\": \"Отзыв уже модерирован\"\n    }\n}"
+						},
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"action\": \"reject\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/reviews/{{review_id}}/moderate",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"reviews",
+										"{{review_id}}",
+										"moderate"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"reason\": [\"Причина отклонения обязательна\"]\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Удаление отзыва",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {",
+									"    pm.response.to.have.status(204);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/reviews/{{review_id}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"reviews",
+								"{{review_id}}"
+							]
+						},
+						"description": "Удаление отзыва. Доступно владельцу отзыва или модератору."
+					},
+					"response": [
+						{
+							"name": "Успешное удаление (204)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/reviews/{{review_id}}",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"reviews",
+										"{{review_id}}"
+									]
+								}
+							},
+							"status": "No Content",
+							"code": 204,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "Отзыв не найден (404)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/reviews/99999",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"reviews",
+										"99999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/reviews/{{review_id}}",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"reviews",
+										"{{review_id}}"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Доступ запрещён\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Управление отзывами"
+		},
+		{
+			"name": "Profile",
+			"item": [
+				{
+					"name": "Просмотр профиля",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/profile",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"profile"
+							]
+						},
+						"description": "Получение информации о текущем профиле пользователя."
+					},
+					"response": [
+						{
+							"name": "Успешный ответ",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/profile",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"profile"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"first_name\": \"Иван\",\n        \"last_name\": \"Иванов\",\n        \"email\": \"test@test.com\",\n        \"phone\": \"+79991234567\",\n        \"region\": \"RU\",\n        \"avatar_url\": \"https://cdn.game-store.example.ru/u/605-22/avatar.webp\",\n        \"timezone\": \"UTC\",\n        \"language\": \"ru\",\n        \"notify_email\": true,\n        \"notify_push\": true,\n        \"notify_promotions\": true\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Редактирование профиля",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"first_name\": \"Серёга\",\n    \"timezone\": \"Europe/Moscow\",\n    \"notify_email\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/profile",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"profile"
+							]
+						},
+						"description": "Обновление профиля. Все поля опциональны."
+					},
+					"response": [
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"first_name\": \"А\",\n    \"email\": \"invalid-email\",\n    \"phone\": \"123\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/profile",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"profile"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"first_name\": [\"Имя должно содержать только буквы, пробелы и дефисы, 2-50 символов\"],\n            \"email\": [\"Некорректный email\"],\n            \"phone\": [\"Телефон должен быть в формате +7XXXXXXXXXX или 8XXXXXXXXXX\"]\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Загрузка аватара",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has url\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data).to.have.property('url');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"value": "",
+									"description": "Изображение аватара (jpg, jpeg, png, webp, макс 5 МБ, мин 1 КБ)",
+									"type": "file"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/profile/avatar",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"profile",
+								"avatar"
+							]
+						},
+						"description": "Загрузка аватара профиля. Поддерживаемые форматы: jpg, jpeg, png, webp. Размер: 1 КБ - 5 МБ."
+					},
+					"response": [
+						{
+							"name": "Файл слишком большой (413)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": "large_file.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/profile/avatar",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"profile",
+										"avatar"
+									]
+								}
+							},
+							"status": "Payload Too Large",
+							"code": 413,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 413,\n        \"message\": \"Файл слишком большой. Максимальный размер 5 МБ\"\n    }\n}"
+						},
+						{
+							"name": "Неподдерживаемый тип файла (415)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": "document.pdf"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/profile/avatar",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"profile",
+										"avatar"
+									]
+								}
+							},
+							"status": "Unsupported Media Type",
+							"code": 415,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 415,\n        \"message\": \"Неподдерживаемый тип файла. Разрешены: jpg, jpeg, png, webp\"\n    }\n}"
+						},
+						{
+							"name": "Пустой файл (422)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"value": "",
+											"type": "file"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/profile/avatar",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"profile",
+										"avatar"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"file\": [\"Файл обязателен\"]\n        }\n    }\n}"
+						}
+					]
+				}
+			],
+			"description": "Управление профилем пользователя"
+		},
+		{
+			"name": "Genres",
+			"item": [
+				{
+					"name": "Получение списка жанров",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/genres",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"genres"
+							]
+						},
+						"description": "Получение списка всех жанров. Публичный эндпоинт."
+					},
+					"response": [
+						{
+							"name": "Успешный ответ",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/api/genres",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"genres"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"genres\": [\n            {\n                \"id\": 1,\n                \"name\": \"Action\",\n                \"slug\": \"action\",\n                \"created_at\": \"2025-01-01 00:00:00\"\n            }\n        ]\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Добавление жанра (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Battle Royale\",\n    \"slug\": \"battle-royale\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/genres",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"genres"
+							]
+						},
+						"description": "Создание нового жанра. Требует права администратора."
+					},
+					"response": [
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"\",\n    \"slug\": \"\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/genres",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"genres"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"name\": [\"Name cannot be blank.\"],\n            \"slug\": [\"Slug cannot be blank.\"]\n        }\n    }\n}"
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Test Genre\",\n    \"slug\": \"test-genre\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/genres",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"genres"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Доступ запрещён\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Редактирование жанра (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Action\",\n    \"slug\": \"action\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/genres/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"genres",
+								"1"
+							]
+						},
+						"description": "Обновление жанра. Все поля опциональны."
+					},
+					"response": [
+						{
+							"name": "Жанр не найден (404)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Updated\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/genres/99999",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"genres",
+										"99999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer invalid_token"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Updated\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/genres/1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"genres",
+										"1"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Доступ запрещён\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Удаление жанра (admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/genres/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"genres",
+								"4"
+							]
+						},
+						"description": "Удаление жанра. Возвращает ошибку если к жанру привязаны игры."
+					},
+					"response": [
+						{
+							"name": "Нельзя удалить жанр (400)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/genres/1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"genres",
+										"1"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 400,\n        \"message\": \"Нельзя удалить жанр, к которому привязаны игры\"\n    }\n}"
+						},
+						{
+							"name": "Жанр не найден (404)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/genres/99999",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"genres",
+										"99999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						}
+					]
+				}
+			],
+			"description": "Управление жанрами игр"
+		},
+		{
+			"name": "Preorders",
+			"item": [
+				{
+					"name": "Получение предзаказов пользователя",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/preorders",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"preorders"
+							]
+						},
+						"description": "Получение списка предзаказов текущего пользователя."
+					},
+					"response": [
+						{
+							"name": "Успешный ответ",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/preorders",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"preorders"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"preorders\": [\n            {\n                \"id\": 1,\n                \"game_id\": 3,\n                \"game_title\": \"Star Rangers\",\n                \"status\": \"ожидание релиза\",\n                \"release_date\": \"2025-12-01\",\n                \"bonus_details\": \"Эксклюзивный контент\",\n                \"created_at\": \"2025-01-15 10:00:00\"\n            }\n        ],\n        \"pagination\": {\n            \"page\": 1,\n            \"per_page\": 20,\n            \"total\": 1\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Создание предзаказа",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('preorder_id', jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"game_id\": 3,\n    \"release_date\": \"2025-12-01\",\n    \"bonus_details\": \"Эксклюзивный контент для предзаказа\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/preorders",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"preorders"
+							]
+						},
+						"description": "Создание предзаказа на игру. game_id обязателен, release_date и bonus_details опциональны."
+					},
+					"response": [
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"game_id\": \"invalid\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/preorders",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"preorders"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"game_id\": [\"Поле обязательно\"]\n        }\n    }\n}"
+						},
+						{
+							"name": "Игра не найдена (404)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"game_id\": 99999\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/preorders",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"preorders"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Игра не найдена\",\n    \"code\": 404\n}"
+						},
+						{
+							"name": "Предзаказ уже существует (400)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"game_id\": 3\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/preorders",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"preorders"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 400,\n        \"message\": \"Предзаказ уже существует\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Активация предзаказа",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/preorders/{{preorder_id}}/activate",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"preorders",
+								"{{preorder_id}}",
+								"activate"
+							]
+						},
+						"description": "Активация предзаказа когда игра стала доступна."
+					},
+					"response": [
+						{
+							"name": "Предзаказ не найден (404)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/preorders/99999/activate",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"preorders",
+										"99999",
+										"activate"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						},
+						{
+							"name": "Предзаказ недоступен для активации (400)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/preorders/{{preorder_id}}/activate",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"preorders",
+										"{{preorder_id}}",
+										"activate"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 400,\n        \"message\": \"Предзаказ недоступен для активации\"\n    }\n}"
+						}
+					]
+				}
+			],
+			"description": "Управление предзаказами"
+		},
+		{
+			"name": "Users (Admin/Moderator)",
+			"item": [
+				{
+					"name": "Список пользователей",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/users?page=1&status=active&q=",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"users"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Номер страницы (начиная с 1)"
+								},
+								{
+									"key": "status",
+									"value": "active",
+									"description": "Фильтр по статусу: active, blocked, deleted"
+								},
+								{
+									"key": "q",
+									"value": "",
+									"description": "Поиск по имени, фамилии или email"
+								}
+							]
+						},
+						"description": "Получение списка пользователей с пагинацией. Доступно только для админа и модератора. Параметры: page (номер страницы), status (фильтр по статусу), q (поиск)."
+					},
+					"response": [
+						{
+							"name": "Успешный ответ",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/users?page=1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"users\": [\n            {\n                \"id\": 1,\n                \"first_name\": \"Иван\",\n                \"last_name\": \"Иванов\",\n                \"email\": \"user@example.com\",\n                \"phone\": \"+79991234567\",\n                \"region\": \"RU\",\n                \"status\": \"active\",\n                \"role\": \"user\",\n                \"avatar_url\": \"https://cdn.game-store.example.ru/placeholder/avatar.png\",\n                \"created_at\": \"2024-01-15 10:00:00\",\n                \"last_login_at\": \"2024-01-20 15:30:00\"\n            }\n        ],\n        \"pagination\": {\n            \"page\": 1,\n            \"per_page\": 20,\n            \"total\": 1\n        }\n    }\n}"
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer invalid_token"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/users",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"name\": \"ForbiddenHttpException\",\n    \"message\": \"Доступ запрещён\",\n    \"code\": 0,\n    \"status\": 403\n}"
+						}
+					]
+				},
+				{
+					"name": "Обновление имени и фамилии пользователя",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"first_name\": \"Пётр\",\n    \"last_name\": \"Петров\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/users/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1"
+							]
+						},
+						"description": "Обновление имени и/или фамилии пользователя. Доступно только для админа и модератора. Оба поля опциональны."
+					},
+					"response": [
+						{
+							"name": "Успешное обновление",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"first_name\": \"Пётр\",\n    \"last_name\": \"Петров\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/users/1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"id\": 1,\n        \"first_name\": \"Пётр\",\n        \"last_name\": \"Петров\",\n        \"email\": \"user@example.com\",\n        \"updated_at\": \"2024-01-15 10:30:00\"\n    }\n}"
+						},
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"first_name\": \"А\",\n    \"last_name\": \"Б\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/users/1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"1"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"first_name\": [\"Имя должно содержать только буквы, пробелы и дефисы, 2-50 символов\"],\n            \"last_name\": [\"Фамилия должна содержать только буквы, пробелы и дефисы, 2-50 символов\"]\n        }\n    }\n}"
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer invalid_token"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"first_name\": \"Пётр\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/users/1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"1"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"name\": \"ForbiddenHttpException\",\n    \"message\": \"Доступ запрещён\",\n    \"code\": 0,\n    \"status\": 403\n}"
+						},
+						{
+							"name": "Пользователь не найден (404)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"first_name\": \"Пётр\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/users/99999",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"99999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"name\": \"NotFoundHttpException\",\n    \"message\": \"Пользователь не найден\",\n    \"code\": 0,\n    \"status\": 404\n}"
+						}
+					]
+				},
+				{
+					"name": "Блокировка/разблокировка пользователя",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"blocked\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/users/1/block",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1",
+								"block"
+							]
+						},
+						"description": "Блокировка или разблокировка пользователя. Доступно только для админа и модератора. Заблокированный пользователь не может покупать игры, оставлять отзывы и т.п. Параметр status: \"blocked\" - заблокировать, \"active\" - разблокировать."
+					},
+					"response": [
+						{
+							"name": "Успешная блокировка",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"status\": \"blocked\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/users/1/block",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"1",
+										"block"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"id\": 1,\n        \"status\": \"blocked\",\n        \"updated_at\": \"2024-01-15 10:30:00\"\n    }\n}"
+						},
+						{
+							"name": "Успешная разблокировка",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"status\": \"active\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/users/1/block",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"1",
+										"block"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"id\": 1,\n        \"status\": \"active\",\n        \"updated_at\": \"2024-01-15 10:30:00\"\n    }\n}"
+						},
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"status\": \"invalid\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/users/1/block",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"1",
+										"block"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"status\": [\"Статус должен быть \\\"active\\\" или \\\"blocked\\\"\"]\n        }\n    }\n}"
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer invalid_token"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"status\": \"blocked\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/users/1/block",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"1",
+										"block"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"name\": \"ForbiddenHttpException\",\n    \"message\": \"Доступ запрещён\",\n    \"code\": 0,\n    \"status\": 403\n}"
+						},
+						{
+							"name": "Пользователь не найден (404)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"blocked\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/users/99999/block",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"99999",
+										"block"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"name\": \"NotFoundHttpException\",\n    \"message\": \"Пользователь не найден\",\n    \"code\": 0,\n    \"status\": 404\n}"
+						},
+						{
+							"name": "Недостаточно прав для блокировки модератора (403)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"blocked\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/users/2/block",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"2",
+										"block"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"name\": \"ForbiddenHttpException\",\n    \"message\": \"Недостаточно прав для блокировки модератора или админа\",\n    \"code\": 0,\n    \"status\": 403\n}"
+						}
+					]
+				},
+				{
+					"name": "Удаление аватарки пользователя",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/users/1/avatar",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1",
+								"avatar"
+							]
+						},
+						"description": "Удаление аватарки пользователя. Доступно только для админа и модератора. Возвращает 204 при успехе."
+					},
+					"response": [
+						{
+							"name": "Успешное удаление (204)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/users/1/avatar",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"1",
+										"avatar"
+									]
+								}
+							},
+							"status": "No Content",
+							"code": 204,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer invalid_token"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/users/1/avatar",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"1",
+										"avatar"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"name\": \"ForbiddenHttpException\",\n    \"message\": \"Доступ запрещён\",\n    \"code\": 0,\n    \"status\": 403\n}"
+						},
+						{
+							"name": "Пользователь не найден (404)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/users/99999/avatar",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"99999",
+										"avatar"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"name\": \"NotFoundHttpException\",\n    \"message\": \"Пользователь не найден\",\n    \"code\": 0,\n    \"status\": 404\n}"
+						}
+					]
+				}
+			],
+			"description": "Управление пользователями (только для админа и модератора)"
+		},
+		{
+			"name": "Promocodes (Admin)",
+			"item": [
+				{
+					"name": "Список промокодов",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/promo-codes",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"promo-codes"
+							]
+						},
+						"description": "Получение списка всех промокодов. Требует права администратора."
+					},
+					"response": [
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer invalid_token"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/promo-codes",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"promo-codes"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Доступ запрещён\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Создание промокода",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('promo_code_id', jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"code\": \"WINTER25\",\n    \"discount_type\": \"percent\",\n    \"discount_value\": 25,\n    \"max_uses\": 100,\n    \"min_order_amount\": 1000,\n    \"is_active\": true,\n    \"starts_at\": \"2025-01-01T00:00:00Z\",\n    \"ends_at\": \"2025-12-31T23:59:59Z\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/promo-codes",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"promo-codes"
+							]
+						},
+						"description": "Создание промокода. discount_type: 'percent' или 'fixed'. discount_value - число (для percent: 0-100, для fixed: сумма скидки)."
+					},
+					"response": [
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"code\": \"AB\",\n    \"discount_type\": \"invalid\",\n    \"discount_value\": -10\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/promo-codes",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"promo-codes"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"code\": [\"Code must contain at least 3 characters.\"],\n            \"discount_type\": [\"Discount type is invalid.\"],\n            \"discount_value\": [\"Discount value must be a number.\"]\n        }\n    }\n}"
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer invalid_token"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"code\": \"TEST10\",\n    \"discount_type\": \"percent\",\n    \"discount_value\": 10\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/promo-codes",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"promo-codes"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Доступ запрещён\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Редактирование промокода",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"is_active\": false,\n    \"max_uses\": 200\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/promo-codes/{{promo_code_id}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"promo-codes",
+								"{{promo_code_id}}"
+							]
+						},
+						"description": "Обновление промокода. Все поля опциональны."
+					},
+					"response": [
+						{
+							"name": "Промокод не найден (404)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"is_active\": false\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/promo-codes/99999",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"promo-codes",
+										"99999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						},
+						{
+							"name": "Ошибка валидации (422)",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"code\": \"AB\",\n    \"discount_type\": \"invalid\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/api/promo-codes/{{promo_code_id}}",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"promo-codes",
+										"{{promo_code_id}}"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": {\n        \"code\": 422,\n        \"message\": \"Ошибка валидации\",\n        \"errors\": {\n            \"code\": [\"Code must contain at least 3 characters.\"],\n            \"discount_type\": [\"Discount type is invalid.\"]\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Удаление промокода",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/promo-codes/{{promo_code_id}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"promo-codes",
+								"{{promo_code_id}}"
+							]
+						},
+						"description": "Удаление промокода."
+					},
+					"response": [
+						{
+							"name": "Промокод не найден (404)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/promo-codes/99999",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"promo-codes",
+										"99999"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Ресурс не найден\",\n    \"code\": 404\n}"
+						},
+						{
+							"name": "Доступ запрещён (403)",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer invalid_token"
+									}
+								],
+								"url": {
+									"raw": "{{baseURL}}/api/promo-codes/{{promo_code_id}}",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"api",
+										"promo-codes",
+										"{{promo_code_id}}"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Доступ запрещён\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Управление промокодами (только для администраторов)"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Глобальный pre-request script для автоматической установки токена",
+					"// Токен будет использоваться из переменной коллекции, если установлен"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Глобальные тесты",
+					"pm.test(\"Response time is less than 5000ms\", function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(5000);",
+					"});"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "http://localhost",
+			"type": "string",
+			"description": "Базовый URL API"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string",
+			"description": "Access token (автоматически устанавливается после логина)"
+		},
+		{
+			"key": "refresh_token",
+			"value": "",
+			"type": "string",
+			"description": "Refresh token (автоматически устанавливается после логина)"
+		},
+		{
+			"key": "cart_id",
+			"value": "",
+			"type": "string",
+			"description": "ID корзины (автоматически устанавливается)"
+		},
+		{
+			"key": "order_id",
+			"value": "",
+			"type": "string",
+			"description": "ID заказа (автоматически устанавливается)"
+		},
+		{
+			"key": "game_id",
+			"value": "",
+			"type": "string",
+			"description": "ID игры (автоматически устанавливается при создании)"
+		},
+		{
+			"key": "review_id",
+			"value": "",
+			"type": "string",
+			"description": "ID отзыва (автоматически устанавливается)"
+		},
+		{
+			"key": "preorder_id",
+			"value": "",
+			"type": "string",
+			"description": "ID предзаказа (автоматически устанавливается)"
+		},
+		{
+			"key": "promo_code_id",
+			"value": "",
+			"type": "string",
+			"description": "ID промокода (автоматически устанавливается)"
+		},
+		{
+			"key": "idempotency_key",
+			"value": "",
+			"type": "string",
+			"description": "UUID для Idempotency-Key заголовка (автоматически генерируется)"
+		},
+		{
+			"key": "game_slug",
+			"value": "",
+			"type": "string",
+			"description": "Slug игры (автоматически генерируется)"
+		}
+	]
+}
